@@ -1,0 +1,143 @@
+.results {
+  display: grid;
+  gap: var(--s-5);
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  justify-content: space-between;
+  align-items: end;
+}
+.head h2 {
+  font-size: var(--t-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  max-width: 28ch;
+  line-height: 1.15;
+}
+.switch {
+  display: flex;
+  border: 1px solid var(--c-ink);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+.switch button {
+  border: 0;
+  padding: var(--s-2) var(--s-3);
+  background: transparent;
+  cursor: pointer;
+  font-size: var(--t-sm);
+}
+.switch button[aria-pressed="true"] {
+  background: var(--c-ink);
+  color: var(--c-bg);
+}
+.study {
+  display: grid;
+  gap: var(--s-6);
+}
+.study h3 {
+  font-size: var(--t-xs);
+  color: var(--c-muted);
+  font-weight: 500;
+  margin-bottom: var(--s-2);
+}
+.bars {
+  margin: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+.bar {
+  display: grid;
+  grid-template-columns: minmax(9rem, 16rem) 1fr 4rem;
+  gap: var(--s-3);
+  align-items: center;
+  font-size: var(--t-sm);
+}
+.barTrack {
+  height: 18px;
+  background: var(--c-sunk);
+}
+.barFill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: var(--c-muted);
+}
+.bar[data-us="true"] .barFill {
+  background: var(--c-proven);
+}
+.bar[data-us="true"] {
+  font-weight: 650;
+}
+.barValue {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.bars figcaption {
+  font-size: var(--t-xs);
+  color: var(--c-muted);
+}
+.table,
+.small {
+  width: 100%;
+  font-size: var(--t-sm);
+  font-variant-numeric: tabular-nums;
+}
+.table th,
+.table td,
+.small th,
+.small td {
+  text-align: right;
+  padding: var(--s-2) 0 var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--c-rule);
+  font-weight: 400;
+}
+.table thead th,
+.small thead th {
+  color: var(--c-muted);
+  font-size: var(--t-xs);
+  vertical-align: bottom;
+}
+.table th:first-child,
+.small th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.table tr[data-us="true"] th,
+.table tr[data-us="true"] td {
+  font-weight: 650;
+}
+.table small {
+  color: var(--c-muted);
+  font-weight: 400;
+}
+.pair {
+  display: grid;
+  gap: var(--s-6);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.gates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-1);
+  font-size: var(--t-sm);
+}
+.gates span {
+  display: inline-block;
+  width: 3em;
+  font-weight: 650;
+  color: var(--c-proven);
+}
+.gates li[data-pass="false"] span {
+  color: var(--c-gap);
+}
+@media (max-width: 720px) {
+  .table {
+    display: block;
+    overflow-x: auto;
+  }
+}

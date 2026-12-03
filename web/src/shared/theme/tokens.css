@@ -1,0 +1,60 @@
+/* Theme tokens. Components use these names only, never raw values. */
+:root {
+  --font-sans: "Libre Franklin Variable", "Libre Franklin", system-ui, sans-serif;
+  --font-code: "IBM Plex Mono", ui-monospace, monospace;
+
+  --c-bg: #eef1f4;
+  --c-surface: #ffffff;
+  --c-sunk: #e3e8ee;
+  --c-ink: #0e1b2c;
+  --c-muted: #56657a;
+  --c-rule: #d5dce4;
+  --c-proven: #0b7a6f;
+  --c-proven-soft: #d6efeb;
+  --c-person: #a8530c;
+  --c-person-soft: #f8e6d4;
+  --c-gap: #b3261e;
+  --c-gap-soft: #f7dcd9;
+  --c-focus: #2457c5;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-md: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.75rem;
+  --t-xxl: 2.75rem;
+
+  --r-sm: 3px;
+  --r-md: 6px;
+  --measure: 72ch;
+  --dur-quick: 160ms;
+  --dur-standard: 260ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg: #0d1521;
+    --c-surface: #142033;
+    --c-sunk: #0f1a2a;
+    --c-ink: #e7edf5;
+    --c-muted: #9aa8bb;
+    --c-rule: #26364d;
+    --c-proven: #3fc2b0;
+    --c-proven-soft: #12352f;
+    --c-person: #f0a45b;
+    --c-person-soft: #3a2614;
+    --c-gap: #ff8a80;
+    --c-gap-soft: #3c1a18;
+    --c-focus: #8db0ff;
+  }
+}

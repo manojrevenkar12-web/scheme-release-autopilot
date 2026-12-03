@@ -1,0 +1,60 @@
+.loading {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-7) var(--s-5);
+  max-width: 960px;
+  margin: 0 auto;
+}
+.rows {
+  display: grid;
+  gap: var(--s-2);
+}
+.row {
+  height: 28px;
+  border-radius: var(--r-sm);
+  background: linear-gradient(90deg, var(--c-sunk), var(--c-surface), var(--c-sunk));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.label {
+  color: var(--c-muted);
+  font-size: var(--t-sm);
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.error {
+  max-width: 640px;
+  margin: var(--s-8) auto;
+  padding: var(--s-6);
+  border-left: 4px solid var(--c-gap);
+  background: var(--c-surface);
+  display: grid;
+  gap: var(--s-3);
+}
+.error h2 {
+  font-size: var(--t-lg);
+}
+.button {
+  justify-self: start;
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--c-ink);
+  border-radius: var(--r-sm);
+  background: var(--c-ink);
+  color: var(--c-surface);
+  cursor: pointer;
+}
+.empty {
+  padding: var(--s-5);
+  border: 1px dashed var(--c-rule);
+  border-radius: var(--r-md);
+  color: var(--c-muted);
+  display: grid;
+  gap: var(--s-2);
+}
+.empty h3 {
+  color: var(--c-ink);
+  font-size: var(--t-md);
+}

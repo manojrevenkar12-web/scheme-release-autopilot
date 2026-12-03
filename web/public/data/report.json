@@ -2662,7 +2662,7 @@
      "gaps": [
       {
        "item": "cbpr-11-000",
-       "module": "snce-validator",
+       "module": "spi-adapter",
        "missing": "merged change"
       },
       {
@@ -4251,7 +4251,7 @@
      "gaps": [
       {
        "item": "sctinst-11-000",
-       "module": "mt-mx-translator",
+       "module": "snce-validator",
        "missing": "merged change"
       },
       {
@@ -5805,7 +5805,7 @@
      "gaps": [
       {
        "item": "snce-11-000",
-       "module": "party-mapper",
+       "module": "snce-validator",
        "missing": "merged change"
       },
       {

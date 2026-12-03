@@ -1,0 +1,100 @@
+.ledger {
+  width: 100%;
+  table-layout: fixed;
+  font-size: var(--t-sm);
+}
+.ledger th,
+.ledger td {
+  padding: 0;
+  text-align: left;
+  font-weight: 400;
+}
+.ledger thead th {
+  font-size: var(--t-xs);
+  color: var(--c-muted);
+  padding: 0 0 var(--s-2);
+  vertical-align: bottom;
+  line-height: 1.25;
+}
+.itemCol {
+  width: 55%;
+  overflow: hidden;
+}
+.stageCol {
+  width: 9%;
+  padding-left: var(--s-1) !important;
+}
+.ledger tbody tr {
+  border-top: 1px solid var(--c-rule);
+}
+.pick {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--s-3);
+  align-items: baseline;
+  width: 100%;
+  padding: var(--s-2) var(--s-2) var(--s-2) 0;
+  cursor: pointer;
+}
+.pick:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: -2px;
+}
+.key {
+  color: var(--c-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 4.2em;
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.active {
+  background: var(--c-sunk);
+}
+.active .title {
+  font-weight: 600;
+}
+.cell {
+  padding: 0 var(--s-1) !important;
+  vertical-align: middle;
+}
+.mark {
+  display: block;
+  height: 10px;
+  border-radius: 1px;
+  transform-origin: left center;
+}
+.proven {
+  background: var(--c-proven);
+}
+.person {
+  background: repeating-linear-gradient(135deg, var(--c-person) 0 3px, var(--c-person-soft) 3px 6px);
+}
+.gap {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--c-gap);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .itemCol {
+    width: 40%;
+  }
+  .key {
+    display: none;
+  }
+  .ledger thead th.stageCol {
+    font-size: 0;
+  }
+}
