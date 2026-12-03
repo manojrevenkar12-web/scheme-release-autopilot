@@ -69,8 +69,8 @@ def sample(seed: int = 11, split: str = "dev") -> dict[str, Any]:
                 }
             )
         stories = [Story(f"PAY-{100 + n}", i.id, i.title) for n, i in enumerate(rel.items)]
-        changes = [Change(i, m, hashlib.blake2b(f"{i}{m}".encode(), digest_size=4).hexdigest(), True) for i, p in plans.items() for m in p.modules | p.possible_modules]
-        runs = [TestRun(i, m, "generated", True) for i, p in plans.items() for m in p.modules | p.possible_modules]
+        changes = [Change(i, m, hashlib.blake2b(f"{i}{m}".encode(), digest_size=4).hexdigest(), True) for i, p in plans.items() for m in sorted(p.modules | p.possible_modules)]
+        runs = [TestRun(i, m, "generated", True) for i, p in plans.items() for m in sorted(p.modules | p.possible_modules)]
         # one module left unmerged and one quality gate red, so the pack shows what a hold looks like
         if changes:
             changes[0] = Change(changes[0].item_id, changes[0].module, changes[0].commit, False)
