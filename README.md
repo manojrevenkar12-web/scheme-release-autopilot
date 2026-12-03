@@ -78,7 +78,57 @@ light review, and with four versions of itself that each lose one safeguard. A h
 |---|---|---|---|---|---|
 | English | 152 | 83% | 16% | 2.0 | 1.35 |
 | Spanish | 67 | 84% | 16% | 0.0 | 1.34 |
+
+**Held-out seeds 101, 102: 189 change items across 8 releases, run once** (`reports/heldout.lock`). A fourth scheme with a Portuguese rulebook the glossary does not cover (Pix), and English clauses that name elements in wording the glossary has never seen.
+
+| Per 100 change items | Defects reaching production (95% CI) | Items shipped with a defect | Wrong criteria reaching development | Person hours per item (95% CI) | Items late for development | Requirements traced end to end | Cost (hours + defects) |
+|---|---|---|---|---|---|---|---|
+| Analysts and testers by hand | 96.3 (72.0–122.8) | 39.7% | 3.2 | 9.2 (9.0–9.5) | 30% | 51% | €1,215,500 |
+| Chat assistant, light review | 106.9 (88.9–127.0) | 60.3% | 9.0 | 2.6 (2.5–2.7) | 0% | 54% | €1,299,347 |
+| **Scheme release autopilot** | 10.1 (2.1–20.6) | 2.6% | 0.5 | 2.9 (2.6–3.2) | 0% | 98% | €139,540 |
+
+| Gate | Value | Limit | |
+|---|---|---|---|
+| Escaped defects | 0.104 | <= 0.4 | pass |
+| Person hours | 0.315 | <= 0.35 | pass |
+| Wrong acceptance criteria reaching development | 0.529 | <= 1.5 | pass |
+| Change items not ready for development in the window | 0.0 | <= 0.05 | pass |
+| Release-note claims without a merged change | 0.0 | <= 0 | pass |
+| Requirements traced end to end | 0.978 | >= 0.98 | **FAIL** |
+| Criteria a person has to write | 0.437 | <= 0.25 | **FAIL** |
+
+| Design | Defects reaching production / 100 | Wrong criteria / 100 | Modules missed / 100 | Person hours per item | Release-note claims without a merged change, per release |
+|---|---|---|---|---|---|
+| Scheme release autopilot | 10.1 | 0.5 | 11.6 | 2.91 | 0.0 |
+| Autopilot without verifying quotes | 59.8 | 10.6 | 16.4 | 1.63 | 0.0 |
+| Autopilot, model guesses the impact | 95.8 | 0.5 | 175.7 | 2.06 | 0.0 |
+| Autopilot, model writes the tests | 15.3 | 0.5 | 11.6 | 3.84 | 0.0 |
+| Autopilot without the traceability gate | 16.9 | 0.5 | 11.6 | 2.69 | 0.0 |
+
+| Language of the rulebook | Change items | Criteria verified from the quote | Criteria a person wrote | Defects reaching production / 100 | Person hours per item |
+|---|---|---|---|---|---|
+| English | 99 | 63% | 35% | 10.1 | 2.64 |
+| Spanish | 45 | 92% | 8% | 0.0 | 1.90 |
+| Portuguese | 45 | 0% | 98% | 20.0 | 4.50 |
+
+Held-out: 10.1 defects per 100 items against 96.3 by hand; 44% of rule changes went to a person.
 <!-- results:end -->
+
+## Reading the held-out run
+
+The held-out world fails two of seven gates, and both failures are the platform refusing to guess.
+
+- **People write more:** 44% of rule changes, against a gate of 25%. The Pix rulebook is in Portuguese and the glossary
+  has no Portuguese terms, so nothing in it can be proven from a quote (0% verified, 98% written by a person). A quarter
+  of the English clauses name elements in wording the glossary has never seen ("Town Name of the Debtor"), and those
+  went to a person too. The fix is the first task in SKILLS.md (support a new language, extend the glossary), not a
+  looser gate.
+- **Traced end to end: 97.8%, against 98%.** The gap is criteria people wrote on the wrong party: the index then reads
+  the impact of the wrong element.
+- **What held:** defects reaching production fell to 10.1 per 100 items against 96.3 by hand; person hours were 31% of
+  the manual effort; no item missed the analysis window; release notes claimed nothing that did not merge.
+- **The safeguards matter more out of sample:** without the quote check, wrong criteria reach 10.6 per 100 items;
+  with a model guessing the impact, 95.8 defects per 100 items reach production.
 
 Every number above is from a simulation (see Limits). Every metric, per scheme and per design, is in [REPORT.md](REPORT.md).
 

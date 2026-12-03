@@ -1,0 +1,468 @@
+{
+  "split": "heldout",
+  "seeds": [
+    101,
+    102
+  ],
+  "items": 189,
+  "rules": 222,
+  "releases": 8,
+  "designs": {
+    "manual": {
+      "label": "Analysts and testers by hand",
+      "items": 189.0,
+      "rules": 222.0,
+      "escaped_per_100": 96.2963,
+      "escaped_items_share": 0.3968,
+      "defects_built_in_per_100": 384.6561,
+      "wrong_criteria_per_100": 3.1746,
+      "missed_modules_per_100": 122.2222,
+      "spurious_modules_per_100": 42.328,
+      "hours_per_item": 9.2222,
+      "late_share": 0.2963,
+      "median_ready_day": 15.0,
+      "traced_share": 0.5063,
+      "false_note_claims": 5.625,
+      "person_share": 0.9099,
+      "verified_share": 0.0,
+      "trace_gaps_per_100": 0.0,
+      "eur_per_100": 1215500.0
+    },
+    "copilot": {
+      "label": "Chat assistant, light review",
+      "items": 189.0,
+      "rules": 222.0,
+      "escaped_per_100": 106.8783,
+      "escaped_items_share": 0.6032,
+      "defects_built_in_per_100": 402.1164,
+      "wrong_criteria_per_100": 8.9947,
+      "missed_modules_per_100": 166.6667,
+      "spurious_modules_per_100": 52.381,
+      "hours_per_item": 2.5857,
+      "late_share": 0.0,
+      "median_ready_day": 4.0,
+      "traced_share": 0.5379,
+      "false_note_claims": 6.875,
+      "person_share": 0.0225,
+      "verified_share": 0.0,
+      "trace_gaps_per_100": 0.0,
+      "eur_per_100": 1299346.8254
+    },
+    "autopilot": {
+      "label": "Scheme release autopilot",
+      "items": 189.0,
+      "rules": 222.0,
+      "escaped_per_100": 10.0529,
+      "escaped_items_share": 0.0265,
+      "defects_built_in_per_100": 240.2116,
+      "wrong_criteria_per_100": 0.5291,
+      "missed_modules_per_100": 11.6402,
+      "spurious_modules_per_100": 184.127,
+      "hours_per_item": 2.9085,
+      "late_share": 0.0,
+      "median_ready_day": 4.0,
+      "traced_share": 0.9781,
+      "false_note_claims": 0.0,
+      "person_share": 0.4369,
+      "verified_share": 0.5495,
+      "trace_gaps_per_100": 31.746,
+      "eur_per_100": 139539.9471
+    },
+    "no_quote_check": {
+      "label": "Autopilot without verifying quotes",
+      "items": 189.0,
+      "rules": 222.0,
+      "escaped_per_100": 59.7884,
+      "escaped_items_share": 0.1005,
+      "defects_built_in_per_100": 333.3333,
+      "wrong_criteria_per_100": 10.582,
+      "missed_modules_per_100": 16.4021,
+      "spurious_modules_per_100": 187.3016,
+      "hours_per_item": 1.6328,
+      "late_share": 0.0,
+      "median_ready_day": 2.0,
+      "traced_share": 0.8954,
+      "false_note_claims": 0.0,
+      "person_share": 0.0225,
+      "verified_share": 0.964,
+      "trace_gaps_per_100": 29.6296,
+      "eur_per_100": 728073.545
+    },
+    "model_impact": {
+      "label": "Autopilot, model guesses the impact",
+      "items": 189.0,
+      "rules": 222.0,
+      "escaped_per_100": 95.7672,
+      "escaped_items_share": 0.5661,
+      "defects_built_in_per_100": 402.6455,
+      "wrong_criteria_per_100": 0.5291,
+      "missed_modules_per_100": 175.6614,
+      "spurious_modules_per_100": 49.7354,
+      "hours_per_item": 2.0593,
+      "late_share": 0.0,
+      "median_ready_day": 2.0,
+      "traced_share": 0.831,
+      "false_note_claims": 0.0,
+      "person_share": 0.4369,
+      "verified_share": 0.5495,
+      "trace_gaps_per_100": 29.1005,
+      "eur_per_100": 1162591.5344
+    },
+    "model_tests": {
+      "label": "Autopilot, model writes the tests",
+      "items": 189.0,
+      "rules": 222.0,
+      "escaped_per_100": 15.3439,
+      "escaped_items_share": 0.0635,
+      "defects_built_in_per_100": 240.2116,
+      "wrong_criteria_per_100": 0.5291,
+      "missed_modules_per_100": 11.6402,
+      "spurious_modules_per_100": 184.127,
+      "hours_per_item": 3.8354,
+      "late_share": 0.0,
+      "median_ready_day": 5.0,
+      "traced_share": 0.9781,
+      "false_note_claims": 0.0,
+      "person_share": 0.4369,
+      "verified_share": 0.5495,
+      "trace_gaps_per_100": 31.746,
+      "eur_per_100": 209057.4074
+    },
+    "no_trace_gate": {
+      "label": "Autopilot without the traceability gate",
+      "items": 189.0,
+      "rules": 222.0,
+      "escaped_per_100": 16.9312,
+      "escaped_items_share": 0.0847,
+      "defects_built_in_per_100": 240.2116,
+      "wrong_criteria_per_100": 0.5291,
+      "missed_modules_per_100": 11.6402,
+      "spurious_modules_per_100": 184.127,
+      "hours_per_item": 2.6862,
+      "late_share": 0.0,
+      "median_ready_day": 4.0,
+      "traced_share": 0.9781,
+      "false_note_claims": 0.0,
+      "person_share": 0.4369,
+      "verified_share": 0.5495,
+      "trace_gaps_per_100": 0.0,
+      "eur_per_100": 220635.1852
+    }
+  },
+  "ci": {
+    "manual": {
+      "escaped_per_100": [
+        71.95767195767195,
+        122.75132275132275
+      ],
+      "hours_per_item": [
+        8.968133267698484,
+        9.500310563832302
+      ]
+    },
+    "copilot": {
+      "escaped_per_100": [
+        88.88888888888889,
+        126.98412698412697
+      ],
+      "hours_per_item": [
+        2.4648019564976087,
+        2.7281664141011963
+      ]
+    },
+    "autopilot": {
+      "escaped_per_100": [
+        2.1164021164021163,
+        20.634920634920633
+      ],
+      "hours_per_item": [
+        2.622751322751323,
+        3.205330687830687
+      ]
+    },
+    "no_quote_check": {
+      "escaped_per_100": [
+        33.86243386243386,
+        91.53439153439153
+      ],
+      "hours_per_item": [
+        1.4449338624338626,
+        1.8253968253968254
+      ]
+    },
+    "model_impact": {
+      "escaped_per_100": [
+        79.36507936507937,
+        113.75661375661377
+      ],
+      "hours_per_item": [
+        1.8079365079365084,
+        2.3317460317460323
+      ]
+    },
+    "model_tests": {
+      "escaped_per_100": [
+        5.82010582010582,
+        26.997354497354426
+      ],
+      "hours_per_item": [
+        3.537037037037037,
+        4.158730158730158
+      ]
+    },
+    "no_trace_gate": {
+      "escaped_per_100": [
+        7.4074074074074066,
+        28.04232804232804
+      ],
+      "hours_per_item": [
+        2.4363924835229183,
+        2.946217610891524
+      ]
+    }
+  },
+  "paired_escaped_diff_per_100": [
+    -114.81,
+    -61.36
+  ],
+  "by_language": [
+    {
+      "lang": "en",
+      "items": 99,
+      "rules": 119,
+      "verified_share": 0.63,
+      "person_share": 0.353,
+      "escaped_per_100": 10.1,
+      "hours_per_item": 2.64
+    },
+    {
+      "lang": "es",
+      "items": 45,
+      "rules": 51,
+      "verified_share": 0.922,
+      "person_share": 0.078,
+      "escaped_per_100": 0.0,
+      "hours_per_item": 1.9
+    },
+    {
+      "lang": "pt",
+      "items": 45,
+      "rules": 52,
+      "verified_share": 0.0,
+      "person_share": 0.981,
+      "escaped_per_100": 20.0,
+      "hours_per_item": 4.5
+    }
+  ],
+  "by_scheme": {
+    "cbpr": {
+      "manual": {
+        "escaped_per_100": 98.04,
+        "hours_per_item": 9.32,
+        "items": 51
+      },
+      "copilot": {
+        "escaped_per_100": 123.53,
+        "hours_per_item": 2.61,
+        "items": 51
+      },
+      "autopilot": {
+        "escaped_per_100": 19.61,
+        "hours_per_item": 2.77,
+        "items": 51
+      },
+      "no_quote_check": {
+        "escaped_per_100": 119.61,
+        "hours_per_item": 1.59,
+        "items": 51
+      },
+      "model_impact": {
+        "escaped_per_100": 109.8,
+        "hours_per_item": 2.05,
+        "items": 51
+      },
+      "model_tests": {
+        "escaped_per_100": 19.61,
+        "hours_per_item": 3.73,
+        "items": 51
+      },
+      "no_trace_gate": {
+        "escaped_per_100": 27.45,
+        "hours_per_item": 2.48,
+        "items": 51
+      }
+    },
+    "pix": {
+      "manual": {
+        "escaped_per_100": 131.11,
+        "hours_per_item": 9.07,
+        "items": 45
+      },
+      "copilot": {
+        "escaped_per_100": 113.33,
+        "hours_per_item": 2.43,
+        "items": 45
+      },
+      "autopilot": {
+        "escaped_per_100": 20.0,
+        "hours_per_item": 4.5,
+        "items": 45
+      },
+      "no_quote_check": {
+        "escaped_per_100": 66.67,
+        "hours_per_item": 1.58,
+        "items": 45
+      },
+      "model_impact": {
+        "escaped_per_100": 93.33,
+        "hours_per_item": 3.62,
+        "items": 45
+      },
+      "model_tests": {
+        "escaped_per_100": 28.89,
+        "hours_per_item": 5.41,
+        "items": 45
+      },
+      "no_trace_gate": {
+        "escaped_per_100": 26.67,
+        "hours_per_item": 4.34,
+        "items": 45
+      }
+    },
+    "sctinst": {
+      "manual": {
+        "escaped_per_100": 77.08,
+        "hours_per_item": 9.25,
+        "items": 48
+      },
+      "copilot": {
+        "escaped_per_100": 87.5,
+        "hours_per_item": 2.74,
+        "items": 48
+      },
+      "autopilot": {
+        "escaped_per_100": 0.0,
+        "hours_per_item": 2.51,
+        "items": 48
+      },
+      "no_quote_check": {
+        "escaped_per_100": 20.83,
+        "hours_per_item": 1.67,
+        "items": 48
+      },
+      "model_impact": {
+        "escaped_per_100": 83.33,
+        "hours_per_item": 1.63,
+        "items": 48
+      },
+      "model_tests": {
+        "escaped_per_100": 4.17,
+        "hours_per_item": 3.44,
+        "items": 48
+      },
+      "no_trace_gate": {
+        "escaped_per_100": 6.25,
+        "hours_per_item": 2.32,
+        "items": 48
+      }
+    },
+    "snce": {
+      "manual": {
+        "escaped_per_100": 80.0,
+        "hours_per_item": 9.23,
+        "items": 45
+      },
+      "copilot": {
+        "escaped_per_100": 102.22,
+        "hours_per_item": 2.55,
+        "items": 45
+      },
+      "autopilot": {
+        "escaped_per_100": 0.0,
+        "hours_per_item": 1.9,
+        "items": 45
+      },
+      "no_quote_check": {
+        "escaped_per_100": 26.67,
+        "hours_per_item": 1.69,
+        "items": 45
+      },
+      "model_impact": {
+        "escaped_per_100": 95.56,
+        "hours_per_item": 0.96,
+        "items": 45
+      },
+      "model_tests": {
+        "escaped_per_100": 8.89,
+        "hours_per_item": 2.8,
+        "items": 45
+      },
+      "no_trace_gate": {
+        "escaped_per_100": 6.67,
+        "hours_per_item": 1.66,
+        "items": 45
+      }
+    }
+  },
+  "gates": {
+    "platform": [
+      {
+        "gate": "Escaped defects",
+        "metric": "escaped_per_100",
+        "value": 0.104,
+        "op": "<=",
+        "limit": 0.4,
+        "pass": true
+      },
+      {
+        "gate": "Person hours",
+        "metric": "hours_per_item",
+        "value": 0.315,
+        "op": "<=",
+        "limit": 0.35,
+        "pass": true
+      },
+      {
+        "gate": "Wrong acceptance criteria reaching development",
+        "metric": "wrong_criteria_per_100",
+        "value": 0.529,
+        "op": "<=",
+        "limit": 1.5,
+        "pass": true
+      },
+      {
+        "gate": "Change items not ready for development in the window",
+        "metric": "late_share",
+        "value": 0.0,
+        "op": "<=",
+        "limit": 0.05,
+        "pass": true
+      },
+      {
+        "gate": "Release-note claims without a merged change",
+        "metric": "false_note_claims",
+        "value": 0.0,
+        "op": "<=",
+        "limit": 0,
+        "pass": true
+      },
+      {
+        "gate": "Requirements traced end to end",
+        "metric": "traced_share",
+        "value": 0.978,
+        "op": ">=",
+        "limit": 0.98,
+        "pass": false
+      },
+      {
+        "gate": "Criteria a person has to write",
+        "metric": "person_share",
+        "value": 0.437,
+        "op": "<=",
+        "limit": 0.25,
+        "pass": false
+      }
+    ],
+    "platform_pass": false
+  }
+}
