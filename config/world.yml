@@ -1,0 +1,196 @@
+# The simulated delivery organisation. Only src/sra/world and src/sra/sim read this file; the platform never does.
+# Every number here is an assumption, stated so it can be argued with.
+
+schemes:
+  cbpr:   {name: "SWIFT CBPR+ SR2027", version: "2027", previous: "2026", lang: en, messages: [pacs.008, pacs.009, pacs.002, pacs.004, camt.056], items: 38, window_days: 20}
+  sctinst: {name: "EPC SCT Inst Rulebook 2027", version: "2027.1", previous: "2025.1", lang: en, messages: [pacs.008, pacs.002, pacs.004, camt.056], items: 34, window_days: 20}
+  snce:   {name: "Iberpay SNCE 2027", version: "2027", previous: "2026", lang: es, messages: [pacs.008, pacs.002, pacs.004], items: 30, window_days: 20}
+  pix:    {name: "Pix SPI Manual 2027", version: "2027", previous: "2026", lang: pt, messages: [pacs.008, pacs.002, pacs.004], items: 32, window_days: 20}
+
+# Which schemes each split publishes, and how often English clauses use wording the glossary has never seen.
+splits:
+  dev: {schemes: [cbpr, sctinst, snce], paraphrase: 0.0}
+  heldout: {schemes: [cbpr, sctinst, snce, pix], paraphrase: 0.25}
+
+# Share of change items per kind of rule change.
+change_mix: {mandatory: 0.22, conditional_mandatory: 0.10, pair_mandatory: 0.10, max_length: 0.18, code_add: 0.12, code_add_remove: 0.12, max_amount: 0.08, not_allowed: 0.08}
+filler_clauses_per_item: 2
+distractor_rate: 0.6   # share of items whose element also appears in a clause about another message
+
+# Element names in each language, as the scheme documents write them. alt: wording the glossary does not contain.
+terms:
+  "pacs.008:GrpHdr/MsgId": {en: Message Identification, es: Identificación del mensaje, pt: Identificação da mensagem, alt: Identification of the Message}
+  "pacs.008:CdtTrfTxInf/PmtId/EndToEndId": {en: End To End Identification, es: Identificación de extremo a extremo, pt: Identificação ponta a ponta, alt: Identification from End to End}
+  "pacs.008:CdtTrfTxInf/PmtId/UETR": {en: Unique End-to-end Transaction Reference, es: Referencia única de la operación, pt: Referência única da transação, alt: Unique Transaction Reference}
+  "pacs.008:CdtTrfTxInf/IntrBkSttlmAmt": {en: Interbank Settlement Amount, es: Importe de liquidación interbancaria, pt: Valor de liquidação interbancária, alt: Amount Settled between Banks}
+  "pacs.008:CdtTrfTxInf/ChrgBr": {en: Charge Bearer, es: Portador de gastos, pt: Responsável pelas tarifas, alt: Bearer of Charges}
+  "pacs.008:CdtTrfTxInf/Dbtr/Nm": {en: Debtor Name, es: Nombre del deudor, pt: Nome do pagador, alt: Name of the Debtor}
+  "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/TwnNm": {en: Debtor Town Name, es: Localidad del deudor, pt: Cidade do pagador, alt: Town Name of the Debtor}
+  "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/Ctry": {en: Debtor Country, es: País del deudor, pt: País do pagador, alt: Country of the Debtor}
+  "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/PstCd": {en: Debtor Post Code, es: Código postal del deudor, pt: CEP do pagador, alt: Post Code of the Debtor}
+  "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/AdrLine": {en: Debtor Address Line, es: Línea de dirección del deudor, pt: Linha de endereço do pagador, alt: Address Line of the Debtor}
+  "pacs.008:CdtTrfTxInf/Cdtr/Nm": {en: Creditor Name, es: Nombre del acreedor, pt: Nome do recebedor, alt: Name of the Creditor}
+  "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/TwnNm": {en: Creditor Town Name, es: Localidad del acreedor, pt: Cidade do recebedor, alt: Town Name of the Creditor}
+  "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/Ctry": {en: Creditor Country, es: País del acreedor, pt: País do recebedor, alt: Country of the Creditor}
+  "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/PstCd": {en: Creditor Post Code, es: Código postal del acreedor, pt: CEP do recebedor, alt: Post Code of the Creditor}
+  "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/AdrLine": {en: Creditor Address Line, es: Línea de dirección del acreedor, pt: Linha de endereço do recebedor, alt: Address Line of the Creditor}
+  "pacs.008:CdtTrfTxInf/UltmtDbtr/Nm": {en: Ultimate Debtor Name, es: Nombre del deudor final, pt: Nome do pagador final, alt: Name of the Ultimate Debtor}
+  "pacs.008:CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI": {en: Debtor Agent BIC, es: BIC de la entidad del deudor, pt: BIC do participante do pagador, alt: BIC of the Debtor Agent}
+  "pacs.008:CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI": {en: Creditor Agent BIC, es: BIC de la entidad del acreedor, pt: BIC do participante do recebedor, alt: BIC of the Creditor Agent}
+  "pacs.008:CdtTrfTxInf/Purp/Cd": {en: Purpose Code, es: Código de propósito, pt: Código de finalidade, alt: Code for the Purpose}
+  "pacs.008:CdtTrfTxInf/RmtInf/Ustrd": {en: Unstructured Remittance Information, es: Concepto no estructurado, pt: Informação de remessa não estruturada, alt: Free-text Remittance Information}
+  "pacs.008:CdtTrfTxInf/RgltryRptg/Dtls/Cd": {en: Regulatory Reporting Code, es: Código de declaración regulatoria, pt: Código de reporte regulatório, alt: Code for Regulatory Reporting}
+  "pacs.009:CdtTrfTxInf/IntrBkSttlmAmt": {en: Interbank Settlement Amount, es: Importe de liquidación interbancaria, pt: Valor de liquidação interbancária, alt: Amount Settled between Banks}
+  "pacs.009:CdtTrfTxInf/Dbtr/FinInstnId/BICFI": {en: Debtor BIC, es: BIC del deudor, pt: BIC do pagador, alt: BIC of the Debtor}
+  "pacs.009:CdtTrfTxInf/RmtInf/Ustrd": {en: Unstructured Remittance Information, es: Concepto no estructurado, pt: Informação de remessa não estruturada, alt: Free-text Remittance Information}
+  "pacs.002:TxInfAndSts/TxSts": {en: Transaction Status, es: Estado de la operación, pt: Status da transação, alt: Status of the Transaction}
+  "pacs.002:TxInfAndSts/StsRsnInf/Rsn/Cd": {en: Status Reason Code, es: Código de motivo de estado, pt: Código de motivo do status, alt: Reason Code for the Status}
+  "pacs.004:TxInf/RtrRsnInf/Rsn/Cd": {en: Return Reason Code, es: Código de motivo de devolución, pt: Código de motivo de devolução, alt: Reason Code for the Return}
+  "pacs.004:TxInf/RtrdIntrBkSttlmAmt": {en: Returned Interbank Settlement Amount, es: Importe devuelto, pt: Valor devolvido, alt: Amount Returned between Banks}
+  "camt.056:Undrlyg/TxInf/CxlRsnInf/Rsn/Cd": {en: Cancellation Reason Code, es: Código de motivo de anulación, pt: Código de motivo de cancelamento, alt: Reason Code for the Cancellation}
+  "camt.056:Undrlyg/TxInf/OrgnlEndToEndId": {en: Original End To End Identification, es: Identificación original de extremo a extremo, pt: Identificação ponta a ponta original, alt: Original Identification from End to End}
+
+# Clause wording per language. {cond} is filled from cond, the rest from the change.
+templates:
+  en:
+    mandatory: "From {date}, the {term} <{tag}> in {msg} becomes mandatory{cond}."
+    pair_mandatory: "From {date}, the {term} <{tag}> and the {term2} <{tag2}> in {msg} become mandatory."
+    max_length: "The maximum length of the {term} <{tag}> in {msg} changes from {old} to {new} characters."
+    code_add: "The code {code} is added to the allowed values of the {term} <{tag}> in {msg}."
+    code_add_remove: "The code {code} is added to the allowed values of the {term} <{tag}> in {msg}, and the code {code2} is removed."
+    max_amount: "The maximum {term} <{tag}> in {msg} is raised from {old} to {new} EUR."
+    not_allowed: "From {date}, the {term} <{tag}> in {msg} is no longer accepted; structured elements must be used instead."
+    cond: " when the Postal Address is present"
+    prev_max_length: "The maximum length of the {term} <{tag}> in {msg} is {old} characters."
+    prev_optional: "The {term} <{tag}> in {msg} is optional."
+    prev_codes: "The allowed values of the {term} <{tag}> in {msg} are {codes}."
+    prev_max_amount: "The maximum {term} <{tag}> in {msg} is {old} EUR."
+    filler: "The {term} <{tag}> in {msg} is unchanged in this release."
+  es:
+    mandatory: "A partir del {date}, el campo {term} <{tag}> del mensaje {msg} pasa a ser obligatorio{cond}."
+    pair_mandatory: "A partir del {date}, los campos {term} <{tag}> y {term2} <{tag2}> del mensaje {msg} pasan a ser obligatorios."
+    max_length: "La longitud máxima del campo {term} <{tag}> del mensaje {msg} cambia de {old} a {new} caracteres."
+    code_add: "Se añade el código {code} a los valores permitidos del campo {term} <{tag}> del mensaje {msg}."
+    code_add_remove: "Se añade el código {code} a los valores permitidos del campo {term} <{tag}> del mensaje {msg} y se elimina el código {code2}."
+    max_amount: "El máximo del campo {term} <{tag}> del mensaje {msg} se eleva de {old} a {new} EUR."
+    not_allowed: "A partir del {date}, el campo {term} <{tag}> del mensaje {msg} deja de aceptarse; deben usarse los elementos estructurados."
+    cond: " cuando se informe la dirección postal"
+    prev_max_length: "La longitud máxima del campo {term} <{tag}> del mensaje {msg} es de {old} caracteres."
+    prev_optional: "El campo {term} <{tag}> del mensaje {msg} es opcional."
+    prev_codes: "Los valores permitidos del campo {term} <{tag}> del mensaje {msg} son {codes}."
+    prev_max_amount: "El máximo del campo {term} <{tag}> del mensaje {msg} es de {old} EUR."
+    filler: "El campo {term} <{tag}> del mensaje {msg} no cambia en esta versión."
+  pt:
+    mandatory: "A partir de {date}, o campo {term} <{tag}> da mensagem {msg} passa a ser obrigatório{cond}."
+    pair_mandatory: "A partir de {date}, os campos {term} <{tag}> e {term2} <{tag2}> da mensagem {msg} passam a ser obrigatórios."
+    max_length: "O tamanho máximo do campo {term} <{tag}> da mensagem {msg} muda de {old} para {new} caracteres."
+    code_add: "O código {code} é incluído nos valores permitidos do campo {term} <{tag}> da mensagem {msg}."
+    code_add_remove: "O código {code} é incluído nos valores permitidos do campo {term} <{tag}> da mensagem {msg} e o código {code2} é excluído."
+    max_amount: "O máximo do campo {term} <{tag}> da mensagem {msg} passa de {old} para {new} BRL."
+    not_allowed: "A partir de {date}, o campo {term} <{tag}> da mensagem {msg} deixa de ser aceito; devem ser usados os elementos estruturados."
+    cond: " quando o endereço postal for informado"
+    prev_max_length: "O tamanho máximo do campo {term} <{tag}> da mensagem {msg} é de {old} caracteres."
+    prev_optional: "O campo {term} <{tag}> da mensagem {msg} é opcional."
+    prev_codes: "Os valores permitidos do campo {term} <{tag}> da mensagem {msg} são {codes}."
+    prev_max_amount: "O máximo do campo {term} <{tag}> da mensagem {msg} é de {old} BRL."
+    filler: "O campo {term} <{tag}> da mensagem {msg} não muda nesta versão."
+
+# Change-log titles: what a team sees first. Written in the scheme's language.
+titles:
+  en: "{cr}: {term} <{tag}> in {msg}"
+  es: "{cr}: campo {term} <{tag}> del mensaje {msg}"
+  pt: "{cr}: campo {term} <{tag}> da mensagem {msg}"
+
+# The platform's code. Each module reads elements by pattern and may import shared libraries;
+# a module that imports a library depends on every element the library reads.
+codebase:
+  libraries:
+    party-mapper: {service: common, reads: ["/Nm$", "PstlAdr/"]}
+    address-normaliser: {service: common, reads: ["PstlAdr/"]}
+    code-lists: {service: common, reads: ["/Cd$", "ChrgBr$", "TxSts$"]}
+    amount-limits: {service: common, reads: ["Amt$"]}
+  modules:
+    mt-mx-translator: {service: swift-connector, reads: ["^pacs\\.008:", "^pacs\\.009:"], imports: [party-mapper, code-lists]}
+    cbpr-validator: {service: swift-connector, reads: ["^pacs\\.008:", "^pacs\\.009:", "^pacs\\.002:"], imports: [amount-limits]}
+    swift-gateway-adapter: {service: swift-connector, reads: ["MsgId$", "UETR$", "BICFI$"], imports: []}
+    inst-inbound-mapper: {service: sct-inst-gateway, reads: ["^pacs\\.008:"], imports: [party-mapper]}
+    inst-outbound-mapper: {service: sct-inst-gateway, reads: ["^pacs\\.008:", "^pacs\\.002:"], imports: [code-lists]}
+    inst-validator: {service: sct-inst-gateway, reads: ["^pacs\\.008:", "^pacs\\.004:", "^camt\\.056:"], imports: [amount-limits, address-normaliser]}
+    inst-status-handler: {service: sct-inst-gateway, reads: ["^pacs\\.002:"], imports: [code-lists]}
+    snce-mapper: {service: snce-connector, reads: ["^pacs\\.008:", "^pacs\\.004:"], imports: [party-mapper]}
+    snce-validator: {service: snce-connector, reads: ["^pacs\\.008:", "^pacs\\.002:", "^pacs\\.004:"], imports: [amount-limits, code-lists]}
+    spi-adapter: {service: pix-connector, reads: ["^pacs\\.008:", "^pacs\\.002:", "^pacs\\.004:"], imports: [party-mapper]}
+    routing-engine: {service: a2a-router, reads: ["BICFI$", "IntrBkSttlmAmt$"], imports: []}
+    scheme-selector: {service: a2a-router, reads: ["Ctry$", "BICFI$"], imports: [address-normaliser]}
+    fx-quote: {service: fx-engine, reads: ["IntrBkSttlmAmt$"], imports: [amount-limits]}
+    sanctions-payload-builder: {service: screening-adapter, reads: ["BICFI$", "Ustrd$"], imports: [party-mapper]}
+    return-handler: {service: returns-recalls, reads: ["^pacs\\.004:"], imports: [code-lists, amount-limits]}
+    recall-handler: {service: returns-recalls, reads: ["^camt\\.056:"], imports: [code-lists]}
+    posting-engine: {service: ledger-posting, reads: ["IntrBkSttlmAmt$", "RtrdIntrBkSttlmAmt$"], imports: []}
+    fees: {service: ledger-posting, reads: ["ChrgBr$"], imports: []}
+    regulatory-reporter: {service: reporting, reads: ["RgltryRptg/", "Purp/Cd$", "Ctry$"], imports: []}
+    statement-builder: {service: reporting, reads: ["Ustrd$", "/Nm$"], imports: [party-mapper]}
+  # How a module refers to an element in its source: a literal path, a named constant, or a path built at runtime.
+  reference_mix: {literal: 0.6, constant: 0.3, dynamic: 0.1}
+
+# People and process. Hours are per change item or per acceptance criterion; rates are per opportunity.
+people:
+  analysts: 2
+  hours_per_day: 4   # hours a day each analyst can give the scheme release next to other work
+  manual:
+    analysis_hours_per_item: 4.0
+    analysis_hours_per_criterion: 1.5
+    test_design_hours_per_criterion: 3.0
+    checklist_hours_per_release: 6.0
+    omit: 0.05
+    wrong_value: 0.04
+    wrong_element: 0.015
+    drop_condition: 0.06
+    verb_swap: 0.03
+    impact_direct: 0.97
+    impact_through_library: 0.9
+    spurious_modules: 0.4
+    links_recorded: 0.6
+    checklist_catches_forgotten: 0.3
+    release_note_false_claims: 0.03
+  copilot:
+    review_hours_per_item: 1.2
+    test_review_hours_per_criterion: 0.8
+    review_catches: 0.5
+    links_recorded: 0.7
+    checklist_catches_forgotten: 0.3
+    release_note_false_claims: 0.08
+  autopilot:
+    review_hours_per_item: 0.3
+    person_hours_per_unknown_criterion: 2.5
+    hours_per_possible_module: 0.3
+    hours_per_trace_gap: 1.5
+  development:
+    forget_module: 0.015
+    implementation_bug: 0.15
+    regression_catches: 0.6   # scheme certification and regression suites
+    hours_per_spurious_module: 2.0
+  tests:
+    manual: {miss_negative: 0.20, miss_boundary: 0.35}
+    model: {miss_negative: 0.12, miss_boundary: 0.25, wrong_expected: 0.05}
+    late: {miss_negative: 0.7, miss_boundary: 0.8}
+
+# The language model, simulated. Rates are per acceptance criterion it drafts.
+model:
+  omit: 0.04
+  old_value: 0.07
+  previous_version: 0.05
+  other_message: 0.04
+  wrong_element: 0.04
+  drop_condition: 0.10
+  verb_swap: 0.08
+  invented_element: 0.02
+  loose_quote: 0.05
+  impact_direct: 0.9
+  impact_through_library: 0.6
+  spurious_modules: 0.5
+
+# Assumptions used only to put a euro figure next to the counts.
+money:
+  eur_per_person_hour: 65
+  eur_per_escaped_defect: 12000

@@ -1,0 +1,98 @@
+# What the platform knows: the team's glossary and how it reads a clause. Only src/sra/platform reads this file.
+
+retrieval:
+  top_k: 4
+  filter_to_release_version: true   # the copilot-alone design pastes both versions into a chat; the platform does not
+
+drafting:
+  max_repairs: 1
+
+# The team glossary: element names per language the platform can verify. Portuguese is not here yet (see SKILLS.md).
+glossary:
+  en:
+    "pacs.008:GrpHdr/MsgId": [Message Identification]
+    "pacs.008:CdtTrfTxInf/PmtId/EndToEndId": [End To End Identification]
+    "pacs.008:CdtTrfTxInf/PmtId/UETR": [Unique End-to-end Transaction Reference]
+    "pacs.008:CdtTrfTxInf/IntrBkSttlmAmt": [Interbank Settlement Amount]
+    "pacs.008:CdtTrfTxInf/ChrgBr": [Charge Bearer]
+    "pacs.008:CdtTrfTxInf/Dbtr/Nm": [Debtor Name]
+    "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/TwnNm": [Debtor Town Name]
+    "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/Ctry": [Debtor Country]
+    "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/PstCd": [Debtor Post Code]
+    "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/AdrLine": [Debtor Address Line]
+    "pacs.008:CdtTrfTxInf/Cdtr/Nm": [Creditor Name]
+    "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/TwnNm": [Creditor Town Name]
+    "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/Ctry": [Creditor Country]
+    "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/PstCd": [Creditor Post Code]
+    "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/AdrLine": [Creditor Address Line]
+    "pacs.008:CdtTrfTxInf/UltmtDbtr/Nm": [Ultimate Debtor Name]
+    "pacs.008:CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI": [Debtor Agent BIC]
+    "pacs.008:CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI": [Creditor Agent BIC]
+    "pacs.008:CdtTrfTxInf/Purp/Cd": [Purpose Code]
+    "pacs.008:CdtTrfTxInf/RmtInf/Ustrd": [Unstructured Remittance Information]
+    "pacs.008:CdtTrfTxInf/RgltryRptg/Dtls/Cd": [Regulatory Reporting Code]
+    "pacs.009:CdtTrfTxInf/IntrBkSttlmAmt": [Interbank Settlement Amount]
+    "pacs.009:CdtTrfTxInf/Dbtr/FinInstnId/BICFI": [Debtor BIC]
+    "pacs.009:CdtTrfTxInf/RmtInf/Ustrd": [Unstructured Remittance Information]
+    "pacs.002:TxInfAndSts/TxSts": [Transaction Status]
+    "pacs.002:TxInfAndSts/StsRsnInf/Rsn/Cd": [Status Reason Code]
+    "pacs.004:TxInf/RtrRsnInf/Rsn/Cd": [Return Reason Code]
+    "pacs.004:TxInf/RtrdIntrBkSttlmAmt": [Returned Interbank Settlement Amount]
+    "camt.056:Undrlyg/TxInf/CxlRsnInf/Rsn/Cd": [Cancellation Reason Code]
+    "camt.056:Undrlyg/TxInf/OrgnlEndToEndId": [Original End To End Identification]
+  es:
+    "pacs.008:GrpHdr/MsgId": [Identificación del mensaje]
+    "pacs.008:CdtTrfTxInf/PmtId/EndToEndId": [Identificación de extremo a extremo]
+    "pacs.008:CdtTrfTxInf/PmtId/UETR": [Referencia única de la operación]
+    "pacs.008:CdtTrfTxInf/IntrBkSttlmAmt": [Importe de liquidación interbancaria]
+    "pacs.008:CdtTrfTxInf/ChrgBr": [Portador de gastos]
+    "pacs.008:CdtTrfTxInf/Dbtr/Nm": [Nombre del deudor]
+    "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/TwnNm": [Localidad del deudor]
+    "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/Ctry": [País del deudor]
+    "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/PstCd": [Código postal del deudor]
+    "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/AdrLine": [Línea de dirección del deudor]
+    "pacs.008:CdtTrfTxInf/Cdtr/Nm": [Nombre del acreedor]
+    "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/TwnNm": [Localidad del acreedor]
+    "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/Ctry": [País del acreedor]
+    "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/PstCd": [Código postal del acreedor]
+    "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/AdrLine": [Línea de dirección del acreedor]
+    "pacs.008:CdtTrfTxInf/UltmtDbtr/Nm": [Nombre del deudor final]
+    "pacs.008:CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI": [BIC de la entidad del deudor]
+    "pacs.008:CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI": [BIC de la entidad del acreedor]
+    "pacs.008:CdtTrfTxInf/Purp/Cd": [Código de propósito]
+    "pacs.008:CdtTrfTxInf/RmtInf/Ustrd": [Concepto no estructurado]
+    "pacs.008:CdtTrfTxInf/RgltryRptg/Dtls/Cd": [Código de declaración regulatoria]
+    "pacs.009:CdtTrfTxInf/IntrBkSttlmAmt": [Importe de liquidación interbancaria]
+    "pacs.009:CdtTrfTxInf/Dbtr/FinInstnId/BICFI": [BIC del deudor]
+    "pacs.009:CdtTrfTxInf/RmtInf/Ustrd": [Concepto no estructurado]
+    "pacs.002:TxInfAndSts/TxSts": [Estado de la operación]
+    "pacs.002:TxInfAndSts/StsRsnInf/Rsn/Cd": [Código de motivo de estado]
+    "pacs.004:TxInf/RtrRsnInf/Rsn/Cd": [Código de motivo de devolución]
+    "pacs.004:TxInf/RtrdIntrBkSttlmAmt": [Importe devuelto]
+    "camt.056:Undrlyg/TxInf/CxlRsnInf/Rsn/Cd": [Código de motivo de anulación]
+    "camt.056:Undrlyg/TxInf/OrgnlEndToEndId": [Identificación original de extremo a extremo]
+
+# How a quote is read. A rule stands only if its marker is in the quote; a change "from A to B" must take B.
+reading:
+  en:
+    markers: {mandatory: [mandatory], max_length: [maximum length], code_add: [is added], code_remove: [is removed], max_amount: [maximum], not_allowed: [no longer accepted]}
+    from_to: 'from ([0-9][0-9.,]*) to ([0-9][0-9.,]*)'
+    condition: [when, if]
+  es:
+    markers: {mandatory: [obligatori], max_length: [longitud máxima], code_add: [se añade], code_remove: [se elimina], max_amount: [máximo], not_allowed: [deja de aceptarse]}
+    from_to: 'de ([0-9][0-9.,]*) a ([0-9][0-9.,]*)'
+    condition: [cuando, si se]
+
+# Scenarios each kind of rule needs; tests are generated by code from a verified criterion.
+scenarios:
+  mandatory: [positive, negative]
+  max_length: [positive, boundary, negative]
+  code_add: [positive, negative]
+  code_remove: [negative, positive]
+  max_amount: [positive, boundary, negative]
+  not_allowed: [negative, positive]
+
+readiness:
+  require_quality_gate: true
+  require_test_run: true
+  require_change_record: true

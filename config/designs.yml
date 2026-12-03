@@ -1,0 +1,47 @@
+# The ways a delivery team can turn a scheme release into shipped, tested code. Every design meets the same world and luck.
+designs:
+  manual:
+    label: Analysts and testers by hand
+    analysis: people
+    impact: people
+    tests: people
+    trace_gate: false
+  copilot:
+    label: Chat assistant, light review
+    analysis: model_reviewed
+    impact: model
+    tests: model
+    trace_gate: false
+  autopilot:
+    label: Scheme release autopilot
+    analysis: verified
+    impact: code_index
+    tests: generated
+    trace_gate: true
+  no_quote_check:
+    label: Autopilot without verifying quotes
+    analysis: model_unverified
+    impact: code_index
+    tests: generated
+    trace_gate: true
+  model_impact:
+    label: Autopilot, model guesses the impact
+    analysis: verified
+    impact: model
+    tests: generated
+    trace_gate: true
+  model_tests:
+    label: Autopilot, model writes the tests
+    analysis: verified
+    impact: code_index
+    tests: model
+    trace_gate: true
+  no_trace_gate:
+    label: Autopilot without the traceability gate
+    analysis: verified
+    impact: code_index
+    tests: generated
+    trace_gate: false
+baseline: manual
+platform: autopilot
+order: [manual, copilot, autopilot, no_quote_check, model_impact, model_tests, no_trace_gate]

@@ -1,0 +1,51 @@
+# The message catalogue: the elements the platform handles and their rules before a release.
+# Public knowledge (it is what the scheme XSDs and usage guidelines say), so both the world and the platform read it.
+# kind: text (max_len), code (codes), amount (max), bic, country, uuid.
+messages:
+  pacs.008: FI to FI customer credit transfer
+  pacs.009: FI credit transfer
+  pacs.002: payment status report
+  pacs.004: payment return
+  camt.056: payment cancellation request
+
+elements:
+  - {id: "pacs.008:GrpHdr/MsgId", kind: text, max_len: 35, mandatory: true}
+  - {id: "pacs.008:CdtTrfTxInf/PmtId/EndToEndId", kind: text, max_len: 35, mandatory: true}
+  - {id: "pacs.008:CdtTrfTxInf/PmtId/UETR", kind: uuid, mandatory: false}
+  - {id: "pacs.008:CdtTrfTxInf/IntrBkSttlmAmt", kind: amount, max: 100000, mandatory: true}
+  - {id: "pacs.008:CdtTrfTxInf/ChrgBr", kind: code, codes: [DEBT, CRED, SHAR, SLEV], mandatory: true}
+  - {id: "pacs.008:CdtTrfTxInf/Dbtr/Nm", kind: text, max_len: 140, mandatory: true}
+  - {id: "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/TwnNm", kind: text, max_len: 35, mandatory: false}
+  - {id: "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/Ctry", kind: country, mandatory: false}
+  - {id: "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/PstCd", kind: text, max_len: 16, mandatory: false}
+  - {id: "pacs.008:CdtTrfTxInf/Dbtr/PstlAdr/AdrLine", kind: text, max_len: 70, mandatory: false}
+  - {id: "pacs.008:CdtTrfTxInf/Cdtr/Nm", kind: text, max_len: 140, mandatory: true}
+  - {id: "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/TwnNm", kind: text, max_len: 35, mandatory: false}
+  - {id: "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/Ctry", kind: country, mandatory: false}
+  - {id: "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/PstCd", kind: text, max_len: 16, mandatory: false}
+  - {id: "pacs.008:CdtTrfTxInf/Cdtr/PstlAdr/AdrLine", kind: text, max_len: 70, mandatory: false}
+  - {id: "pacs.008:CdtTrfTxInf/UltmtDbtr/Nm", kind: text, max_len: 140, mandatory: false}
+  - {id: "pacs.008:CdtTrfTxInf/DbtrAgt/FinInstnId/BICFI", kind: bic, mandatory: true}
+  - {id: "pacs.008:CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI", kind: bic, mandatory: true}
+  - {id: "pacs.008:CdtTrfTxInf/Purp/Cd", kind: code, codes: [SALA, SUPP, TAXS, PENS, GDDS], mandatory: false}
+  - {id: "pacs.008:CdtTrfTxInf/RmtInf/Ustrd", kind: text, max_len: 140, mandatory: false}
+  - {id: "pacs.008:CdtTrfTxInf/RgltryRptg/Dtls/Cd", kind: code, codes: [REXP, RIMP, RSRV], mandatory: false}
+  - {id: "pacs.009:CdtTrfTxInf/IntrBkSttlmAmt", kind: amount, max: 999999999, mandatory: true}
+  - {id: "pacs.009:CdtTrfTxInf/Dbtr/FinInstnId/BICFI", kind: bic, mandatory: true}
+  - {id: "pacs.009:CdtTrfTxInf/RmtInf/Ustrd", kind: text, max_len: 140, mandatory: false}
+  - {id: "pacs.002:TxInfAndSts/TxSts", kind: code, codes: [ACCP, ACSC, RJCT, PDNG], mandatory: true}
+  - {id: "pacs.002:TxInfAndSts/StsRsnInf/Rsn/Cd", kind: code, codes: [AC01, AC04, AM04, MS03, RR04], mandatory: false}
+  - {id: "pacs.004:TxInf/RtrRsnInf/Rsn/Cd", kind: code, codes: [AC01, AC04, AM05, MS02, CUST], mandatory: true}
+  - {id: "pacs.004:TxInf/RtrdIntrBkSttlmAmt", kind: amount, max: 100000, mandatory: true}
+  - {id: "camt.056:Undrlyg/TxInf/CxlRsnInf/Rsn/Cd", kind: code, codes: [DUPL, FRAD, TECH, CUST], mandatory: true}
+  - {id: "camt.056:Undrlyg/TxInf/OrgnlEndToEndId", kind: text, max_len: 35, mandatory: true}
+
+# Codes that may be added by a release (not yet allowed before it).
+new_codes:
+  "pacs.008:CdtTrfTxInf/ChrgBr": [SHAR2]
+  "pacs.008:CdtTrfTxInf/Purp/Cd": [CHAR, INTC, LOAN, RENT]
+  "pacs.008:CdtTrfTxInf/RgltryRptg/Dtls/Cd": [RDIV, RINV]
+  "pacs.002:TxInfAndSts/StsRsnInf/Rsn/Cd": [AC14, AG10, AM23, FF07]
+  "pacs.004:TxInf/RtrRsnInf/Rsn/Cd": [AC14, AG01, FR01, MD07]
+  "camt.056:Undrlyg/TxInf/CxlRsnInf/Rsn/Cd": [AC03, AM09, FRTR, UPAY]
+  "pacs.002:TxInfAndSts/TxSts": [ACWC, BLCK]

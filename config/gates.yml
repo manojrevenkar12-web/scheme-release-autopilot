@@ -1,0 +1,9 @@
+# Set on the development seeds before the held-out run. Changing a limit after it is a new study (ADR 0006).
+gates:
+  - {name: Escaped defects, vs analysts by hand, metric: escaped_per_100, relative: true, op: "<=", limit: 0.4}
+  - {name: Person hours, vs analysts by hand, metric: hours_per_item, relative: true, op: "<=", limit: 0.35}
+  - {name: Wrong acceptance criteria reaching development, per 100 items, metric: wrong_criteria_per_100, op: "<=", limit: 1.5}
+  - {name: Change items not ready for development in the window, metric: late_share, op: "<=", limit: 0.05}
+  - {name: Release-note claims without a merged change, metric: false_note_claims, op: "<=", limit: 0}
+  - {name: Requirements traced end to end, metric: traced_share, op: ">=", limit: 0.98}
+  - {name: Criteria a person has to write, metric: person_share, op: "<=", limit: 0.25}

@@ -1,0 +1,18 @@
+// Example: hold a production deploy until the scheme release is traced end to end.
+pipeline {
+  agent any
+  stages {
+    stage('Readiness') {
+      steps {
+        sh 'pip install -e .'
+        // exits 1 on hold; the Markdown evidence pack is archived for the change board
+        sh 'python -m sra.cli readiness cbpr --markdown > readiness.md'
+      }
+      post { always { archiveArtifacts artifacts: 'readiness.md' } }
+    }
+    stage('Deploy to production') {
+      when { branch 'main' }
+      steps { echo 'deploy' }
+    }
+  }
+}
